@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Rajdhani', sans-serif;
+  
+  --radius: 0.25rem;
+}
+
+:root {
+  /* Monochromatic "CAD Render" Theme */
+  
+  /* This grey aims to match the standard 3D render background grey */
+  --background: 0 0% 63%;  
+  
+  /* Very dark grey/black for text to contrast with the medium grey background */
+  --foreground: 0 0% 10%; 
+
+  /* Slightly lighter/darker variants for cards to create subtle depth without breaking the "seamless" look */
+  --card: 0 0% 65%;
+  --card-foreground: 0 0% 10%;
+
+  --popover: 0 0% 65%;
+  --popover-foreground: 0 0% 10%;
+
+  /* Primary is now a deep, technical dark grey instead of cyan */
+  --primary: 0 0% 15%;    
+  --primary-foreground: 0 0% 90%;
+
+  /* Secondary elements */
+  --secondary: 0 0% 58%;   
+  --secondary-foreground: 0 0% 10%;
+
+  --muted: 0 0% 55%;
+  --muted-foreground: 0 0% 25%;
+
+  --accent: 0 0% 15%;
+  --accent-foreground: 0 0% 90%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 0 0% 50%;
+  --input: 0 0% 50%;
+  --ring: 0 0% 15%;
+
+  --radius: 0.25rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display uppercase tracking-wide;
+  }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .text-glow {
+    /* Removed cyan glow, replaced with subtle dark shadow if needed, or removed */
+    text-shadow: none;
+  }
+  .border-glow {
+    box-shadow: none;
+  }
+  /* Updated grid pattern to be subtle dark lines on the grey background */
+  .bg-grid-pattern {
+    background-image: linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .text-outline-white {
+    -webkit-text-stroke: 1px white;
+    color: transparent;
+  }
+  .text-outline-primary {
+    -webkit-text-stroke: 1px hsl(var(--primary));
+    color: transparent;
+  }
+}
+
+/* Force high-visibility success/failure toast styling */
+[data-radix-toast-viewport] [data-state] {
+  background: #f97316 !important;
+  color: #111111 !important;
+  border-color: #ea580c !important;
+}
